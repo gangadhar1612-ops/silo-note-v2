@@ -1,0 +1,398 @@
+@font-face {
+  font-family: 'VeilMono';
+  src: url('/assets/fonts/JetBrainsMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'VeilMono';
+  src: url('/assets/fonts/JetBrainsMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Base ProseMirror document canvas */
+.veildoc-editor .ProseMirror {
+  outline: none;
+  min-height: 68vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--editor-ink, #0f172a);
+  caret-color: var(--editor-caret, #4338ca);
+  word-break: break-word;
+}
+
+.dark .veildoc-editor .ProseMirror,
+.paper-dark .ProseMirror {
+  color: #e5e7eb;
+  caret-color: #818cf8;
+}
+
+/* Large-document layout skip optimization (50k-word smoothness) */
+.veildoc-editor .ProseMirror > * {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 32px;
+}
+
+.veildoc-editor .ProseMirror p {
+  margin-bottom: 0.75em;
+}
+
+.veildoc-editor .ProseMirror p.doc-title {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin-top: 0.25em;
+  margin-bottom: 0.3em;
+}
+
+.veildoc-editor .ProseMirror p.doc-subtitle {
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #64748b;
+  margin-bottom: 1em;
+}
+
+.dark .veildoc-editor .ProseMirror p.doc-subtitle,
+.paper-dark .ProseMirror p.doc-subtitle {
+  color: #94a3b8;
+}
+
+.veildoc-editor .ProseMirror h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.28;
+  margin-top: 1.15em;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.02em;
+}
+
+.veildoc-editor .ProseMirror h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1em;
+  margin-bottom: 0.45em;
+  letter-spacing: -0.015em;
+}
+
+.veildoc-editor .ProseMirror h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.9em;
+  margin-bottom: 0.35em;
+}
+
+.veildoc-editor .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.6em;
+  margin-bottom: 0.85em;
+}
+
+.veildoc-editor .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.6em;
+  margin-bottom: 0.85em;
+}
+
+.veildoc-editor .ProseMirror li p {
+  margin-bottom: 0.25em;
+}
+
+/* Interactive Checklists (TaskList / TaskItem) */
+.veildoc-editor .ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0.25em;
+  margin-bottom: 0.85em;
+}
+
+.veildoc-editor .ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-bottom: 0.3rem;
+}
+
+.veildoc-editor .ProseMirror ul[data-type='taskList'] li > label {
+  flex: 0 0 auto;
+  margin-top: 0.24rem;
+  user-select: none;
+  cursor: pointer;
+}
+
+.veildoc-editor .ProseMirror ul[data-type='taskList'] li > label input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #4338ca;
+  cursor: pointer;
+}
+
+.veildoc-editor .ProseMirror ul[data-type='taskList'] li > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.veildoc-editor .ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div p {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Blockquotes & Code Blocks */
+.veildoc-editor .ProseMirror blockquote {
+  padding-left: 1.1em;
+  margin: 0.9em 0;
+  font-style: italic;
+  opacity: 0.88;
+  border-left: 3px solid rgba(100, 116, 139, 0.45);
+}
+
+.veildoc-editor .ProseMirror pre {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: 'VeilMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  padding: 0.85rem 1rem;
+  margin: 0.9em 0;
+  border: 1px solid #cbd5e1;
+  overflow-x: auto;
+}
+
+.dark .veildoc-editor .ProseMirror pre,
+.paper-dark .ProseMirror pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+.veildoc-editor .ProseMirror code {
+  font-family: 'VeilMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: rgba(148, 163, 184, 0.18);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.veildoc-editor .ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.veildoc-editor .ProseMirror hr {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin: 1.4em 0;
+}
+
+.dark .veildoc-editor .ProseMirror hr,
+.paper-dark .ProseMirror hr {
+  border-top-color: #334155;
+}
+
+/* Tables */
+.veildoc-editor .ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin: 1em 0;
+  overflow: hidden;
+}
+
+.veildoc-editor .ProseMirror td,
+.veildoc-editor .ProseMirror th {
+  min-width: 1em;
+  border: 1px solid #cbd5e1;
+  padding: 7px 10px;
+  vertical-align: top;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.dark .veildoc-editor .ProseMirror td,
+.dark .veildoc-editor .ProseMirror th,
+.paper-dark .ProseMirror td,
+.paper-dark .ProseMirror th {
+  border-color: #334155;
+}
+
+.veildoc-editor .ProseMirror th {
+  font-weight: 600;
+  text-align: left;
+  background: #f8fafc;
+}
+
+.dark .veildoc-editor .ProseMirror th,
+.paper-dark .ProseMirror th {
+  background: #1e293b;
+}
+
+.veildoc-editor .ProseMirror .selectedCell::after {
+  z-index: 2;
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: rgba(67, 56, 202, 0.12);
+  pointer-events: none;
+}
+
+/* Inline Images (auto-blurred whenever Hide Screen is active) */
+.veildoc-editor .ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.9em auto;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.veildoc-editor .ProseMirror.privacy-active img {
+  filter: blur(calc(var(--privacy-blur, 7px) + 5px));
+  transition: filter 120ms ease;
+}
+
+.veildoc-editor .ProseMirror a {
+  color: #4338ca;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .veildoc-editor .ProseMirror a,
+.paper-dark .ProseMirror a {
+  color: #818cf8;
+}
+
+.veildoc-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Paper Surface Themes */
+.veildoc-editor.paper-white {
+  background-color: #ffffff;
+  --editor-ink: #0f172a;
+  --editor-caret: #4338ca;
+}
+
+.dark .veildoc-editor.paper-white {
+  background-color: #111111;
+  --editor-ink: #e5e7eb;
+  --editor-caret: #818cf8;
+}
+
+.veildoc-editor.paper-warm {
+  background-color: #fbf7ee;
+  --editor-ink: #1f2937;
+  --editor-caret: #4338ca;
+}
+
+.dark .veildoc-editor.paper-warm {
+  background-color: #1f1b16;
+  --editor-ink: #f3ead8;
+  --editor-caret: #a5b4fc;
+}
+
+.veildoc-editor.paper-dark {
+  background-color: #141414;
+  --editor-ink: #e5e7eb;
+  --editor-caret: #818cf8;
+}
+
+/* =========================================================
+   Approach 4B: Decoupled Visual Privacy Rendering Layer
+   ========================================================= */
+
+.veildoc-editor .ProseMirror.privacy-active {
+  font-family: 'VeilMono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  line-height: 1.75;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+@media (max-width: 767px) {
+  .veildoc-editor .ProseMirror,
+  .veildoc-editor .ProseMirror.privacy-active {
+    font-size: 16px;
+  }
+}
+
+.veildoc-editor .ProseMirror.privacy-style-scramble .privacy-block[data-privacy-slot='0'],
+.veildoc-editor .ProseMirror.privacy-style-blind .privacy-block[data-privacy-slot='0'] {
+  font-family: 'PrivacySlot0', 'VeilMono', monospace;
+}
+
+.veildoc-editor .ProseMirror.privacy-style-scramble .privacy-block[data-privacy-slot='1'],
+.veildoc-editor .ProseMirror.privacy-style-blind .privacy-block[data-privacy-slot='1'] {
+  font-family: 'PrivacySlot1', 'VeilMono', monospace;
+}
+
+.veildoc-editor .ProseMirror.privacy-style-scramble .privacy-block[data-privacy-slot='2'],
+.veildoc-editor .ProseMirror.privacy-style-blind .privacy-block[data-privacy-slot='2'] {
+  font-family: 'PrivacySlot2', 'VeilMono', monospace;
+}
+
+.veildoc-editor .ProseMirror.privacy-style-scramble .privacy-block[data-privacy-slot='3'],
+.veildoc-editor .ProseMirror.privacy-style-blind .privacy-block[data-privacy-slot='3'] {
+  font-family: 'PrivacySlot3', 'VeilMono', monospace;
+}
+
+.veildoc-editor .ProseMirror.privacy-active .privacy-nonlatin-fallback {
+  filter: blur(var(--privacy-blur, 6px));
+}
+
+.veildoc-editor .ProseMirror.privacy-style-blur .privacy-block {
+  color: transparent;
+  text-shadow: 0 0 var(--privacy-blur, 7px) rgba(15, 23, 42, 0.72);
+  user-select: text;
+}
+
+.dark .veildoc-editor .ProseMirror.privacy-style-blur .privacy-block,
+.paper-dark .ProseMirror.privacy-style-blur .privacy-block {
+  color: transparent;
+  text-shadow: 0 0 var(--privacy-blur, 7px) rgba(226, 232, 240, 0.72);
+}
+
+.veildoc-editor .ProseMirror.privacy-style-mask .privacy-block {
+  -webkit-text-security: disc;
+  letter-spacing: 0.02em;
+}
+
+/* Active Caret Focus Window / Hold-to-Peek Reveal */
+.veildoc-editor .ProseMirror.privacy-active .privacy-reveal,
+.veildoc-editor .ProseMirror.privacy-active .privacy-reveal .privacy-nonlatin-fallback,
+.veildoc-editor .ProseMirror.privacy-active .privacy-nonlatin-fallback.privacy-reveal {
+  font-family: 'VeilMono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  color: #0f172a !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-text-security: none !important;
+  background-color: rgba(67, 56, 202, 0.08);
+  border-radius: 0;
+  box-shadow: 0 1px 0 rgba(67, 56, 202, 0.55);
+}
+
+.dark .veildoc-editor .ProseMirror.privacy-active .privacy-reveal,
+.paper-dark .ProseMirror.privacy-active .privacy-reveal,
+.dark .veildoc-editor .ProseMirror.privacy-active .privacy-reveal .privacy-nonlatin-fallback,
+.paper-dark .ProseMirror.privacy-active .privacy-reveal .privacy-nonlatin-fallback {
+  color: #f8fafc !important;
+  background-color: rgba(129, 140, 248, 0.16);
+  box-shadow: 0 1px 0 rgba(129, 140, 248, 0.55);
+}
+
+.veildoc-editor .ProseMirror .autocorrect-typo {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #ef4444;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.25px;
+  cursor: pointer;
+}

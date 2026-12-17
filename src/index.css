@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "./editor/privacy/privacy.css";
+
+:root {
+  --silo-accent: #3730a3;
+  --silo-accent-hover: #312e81;
+  --silo-accent-soft: rgba(55, 48, 163, 0.1);
+  --silo-bg: #fafafa;
+  --silo-surface: #ffffff;
+  --silo-canvas: #f4f4f5;
+  --silo-border: #e5e5e5;
+  --silo-ink: #0a0a0a;
+  --silo-muted: #737373;
+}
+
+.dark {
+  --silo-bg: #0a0a0a;
+  --silo-surface: #111111;
+  --silo-canvas: #0a0a0a;
+  --silo-border: #262626;
+  --silo-ink: #f5f5f5;
+  --silo-muted: #a3a3a3;
+}
+
+.theme-reading {
+  --silo-bg: #f6f1e7;
+  --silo-surface: #fbf7ee;
+  --silo-canvas: #efe8da;
+  --silo-border: #e2d8c5;
+  --silo-ink: #29231b;
+  --silo-muted: #6e6354;
+}
+
+.dark.theme-reading {
+  --silo-bg: #171411;
+  --silo-surface: #1e1a16;
+  --silo-canvas: #14110e;
+  --silo-border: #302922;
+  --silo-ink: #ede4d3;
+  --silo-muted: #a69986;
+}
+
+.theme-focus {
+  --silo-bg: #f4f6f5;
+  --silo-surface: #fcfdfc;
+  --silo-canvas: #ebefed;
+  --silo-border: #d8e0dc;
+  --silo-ink: #141c18;
+  --silo-muted: #5b6962;
+}
+
+.dark.theme-focus {
+  --silo-bg: #090d0c;
+  --silo-surface: #0f1513;
+  --silo-canvas: #070a09;
+  --silo-border: #1e2925;
+  --silo-ink: #e5ece9;
+  --silo-muted: #8fa199;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--silo-bg);
+    color: var(--silo-ink);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--silo-accent);
+    outline-offset: 2px;
+  }
+}
+
+.silo-accent-bg {
+  background-color: var(--silo-accent);
+}
+.silo-accent-bg:hover {
+  background-color: var(--silo-accent-hover);
+}
+.silo-accent-text {
+  color: var(--silo-accent);
+}
+.silo-accent-border {
+  border-color: var(--silo-accent);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(115, 115, 115, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(115, 115, 115, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean Document Print Rules */
+@media print {
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-canvas-wrap {
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .veildoc-editor {
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .veildoc-editor .ProseMirror > * {
+    content-visibility: visible !important;
+  }
+}

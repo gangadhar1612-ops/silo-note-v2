@@ -1,0 +1,8 @@
+{
+  "name": "Remix silo-note",
+  "description": "Offline-first document editor with real-time shoulder-surfing protection and local AES-256-GCM Vault encryption.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
